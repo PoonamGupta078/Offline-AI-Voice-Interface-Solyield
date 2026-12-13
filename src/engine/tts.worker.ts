@@ -87,8 +87,15 @@ async function handleInit(msg: InitMessage): Promise<void> {
 
   const primaryDtype: KokoroDtype = dtype ?? 'q8';
 
+  const warmUpVoice = async (instance: KokoroTTS) => {
+    const ipa = await phonemizer.phonemize('ok', 'en-us');
+    const { input_ids } = instance.tokenizer(ipa, { truncation: true });
+    await instance.generate_from_ids(input_ids, { voice: 'af_heart', speed: 1 });
+  };
+
   try {
     tts = await loadModel(modelId, targetDevice, primaryDtype);
+    await warmUpVoice(tts);
     activeDevice = targetDevice;
   } catch (err) {
     if (device === 'auto' && targetDevice === 'webgpu') {
@@ -97,6 +104,7 @@ async function handleInit(msg: InitMessage): Promise<void> {
         status: `webgpu (${primaryDtype}) failed, falling back to wasm (q8)`,
       });
       tts = await loadModel(modelId, 'wasm', 'q8');
+      await warmUpVoice(tts);
       activeDevice = 'wasm';
     } else {
       throw err;
