@@ -1,5 +1,5 @@
-const APP_CACHE = 'solyield-app-v1';
-const MODEL_CACHE = 'solyield-models-v1';
+const APP_CACHE = 'solyield-app-v2';
+const MODEL_CACHE = 'solyield-models-v2';
 
 const APP_SHELL = ['/', '/index.html'];
 
@@ -65,7 +65,12 @@ self.addEventListener('fetch', (event) => {
           return cached;
         }
         return fetch(req).then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) {
+          const ct = res.headers.get('content-type') || '';
+          const skipHtmlFallback =
+            !url.pathname.endsWith('.html') &&
+            url.pathname !== '/' &&
+            ct.includes('text/html');
+          if (res && (res.ok || res.type === 'opaque') && !skipHtmlFallback) {
             cache.put(req, res.clone());
           }
           return res;

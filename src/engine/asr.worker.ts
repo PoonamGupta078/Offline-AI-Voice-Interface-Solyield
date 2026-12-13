@@ -61,7 +61,7 @@ async function createPipeline(
   device: 'webgpu' | 'wasm',
   dtype: 'q8' | 'fp32'
 ): Promise<AsrPipeline> {
-  env.allowLocalModels = true;
+  env.allowLocalModels = false;
   env.useBrowserCache = true;
 
   const pipe = await pipeline('automatic-speech-recognition', modelId, {
