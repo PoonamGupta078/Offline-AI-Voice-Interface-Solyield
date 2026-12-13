@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "role": "asr",
+      "name": "onnx-community/whisper-base.en (encoder_model_quantized.onnx + decoder_model_merged_quantized.onnx)",
+      "version_or_revision": "main",
+      "format": "onnx",
+      "quantization": "q8",
+      "source_url": "https://huggingface.co/onnx-community/whisper-base.en",
+      "sha256": "encoder:6e8001198c490bbae018c0044f630c2915efb826bad957006ce36152d0ab2a10, decoder:dd4761a3f7add26afda3512abff4706920404c2517e85a9f2ff090b0c0987909",
+      "download_bytes": 76894123,
+      "installed_bytes": null,
+      "license_spdx_or_terms": "Apache-2.0",
+      "runtime": "@huggingface/transformers@4.3.2 (WebGPU / WASM)",
+      "android_binding": "whisper.rn (whisper.cpp GGML base.en quantized)",
+      "ios_binding": "whisper.rn (whisper.cpp GGML base.en quantized with CoreML/Metal)",
+      "expo_hermes_notes": "Requires Expo Prebuild / Development Build; src/core runs in Hermes while native C++ runs Whisper."
+    },
+    {
+      "role": "tts",
+      "name": "onnx-community/Kokoro-82M-v1.0-ONNX (model_quantized.onnx)",
+      "version_or_revision": "main",
+      "format": "onnx",
+      "quantization": "q8",
+      "source_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "sha256": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "download_bytes": 92361116,
+      "installed_bytes": null,
+      "license_spdx_or_terms": "Apache-2.0",
+      "runtime": "kokoro-js@1.2.1 + DictionaryPhonemizer (cmu-pronouncing-dictionary@3.0.0, ISC)",
+      "android_binding": "onnxruntime-react-native / sherpa-onnx",
+      "ios_binding": "onnxruntime-react-native / sherpa-onnx",
+      "expo_hermes_notes": "Requires Expo Prebuild / Development Build; src/core normalizer and DictionaryPhonemizer run in JS while ONNX Runtime runs in native C++."
+    }
+  ],
+  "dependencies_and_voices": [
+    "af_heart, af_bella, am_michael, bf_emma, bm_george (Apache-2.0, Kokoro-82M voices)",
+    "@huggingface/transformers@4.3.2 (Apache-2.0)",
+    "kokoro-js@1.2.1 (Apache-2.0)",
+    "cmu-pronouncing-dictionary@3.0.0 (ISC)"
+  ],
+  "known_limitations": [
+    "kokoro-js has a top-level import of phonemizer (eSpeak-NG GPL-3.0 WASM), so even though DictionaryPhonemizer bypasses it at runtime, the transitive import remains in tts.worker bundle unless kokoro-js is replaced by direct @huggingface/transformers calls.",
+    "Installed @huggingface/transformers@4.3.2 does not wire Whisper prompt_ids, so custom ASR relies on the silence gate, ITN, and glossary correction."
+  ]
+}
