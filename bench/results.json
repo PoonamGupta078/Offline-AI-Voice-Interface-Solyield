@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-13T13:24:54.529Z",
+  "hardware": {
+    "device": "Win32",
+    "os": "Win32",
+    "browser_runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "cpu_gpu": "cores=12, asr=wasm, tts=wasm",
+    "ram_mb": 16384
+  },
+  "conditions": {
+    "external_network_blocked": false,
+    "uncached_inputs": true,
+    "warmup_runs": 0,
+    "measured_runs": 0,
+    "memory_measurement_method": "performance.memory.usedJSHeapSize delta (estimate)"
+  },
+  "asr_cold_start_ms": null,
+  "tts_cold_start_ms": 6,
+  "peak_incremental_memory_mb": 5.73,
+  "asr_runs": [],
+  "tts_runs": [
+    {
+      "id": "T01",
+      "domain": "solar",
+      "originalText": "Site PV-1024 generated 125.4 kWh yesterday, against an expected 140 kWh.",
+      "spokenText": "Site P V one zero two four generated one hundred twenty-five point four kilowatt-hours yesterday, against an expected one hundred forty kilowatt-hours.",
+      "firstAudioMs": 34704,
+      "totalMs": 34704,
+      "sampleRate": 24000,
+      "audioDurationMs": 11200,
+      "critical_information": [
+        "PV-1024",
+        "125.4 kWh",
+        "140 kWh"
+      ]
+    },
+    {
+      "id": "T02",
+      "domain": "solar",
+      "originalText": "Inverter 3 is rated at 25 kW. Its output is currently 18.2 kW.",
+      "spokenText": "Inverter three is rated at twenty-five kilowatts. Its output is currently eighteen point two kilowatts.",
+      "firstAudioMs": 14901,
+      "totalMs": 25847,
+      "sampleRate": 24000,
+      "audioDurationMs": 8475,
+      "critical_information": [
+        "25 kW",
+        "18.2 kW"
+      ]
+    },
+    {
+      "id": "T03",
+      "domain": "electrical",
+      "originalText": "MPPT 2: string 1 = 650 V DC; string 2 = 320 V DC.",
+      "spokenText": "M P P T two: string one equals six hundred fifty volts D C; string two equals three hundred twenty volts D C.",
+      "firstAudioMs": 27216,
+      "totalMs": 27216,
+      "sampleRate": 24000,
+      "audioDurationMs": 8475,
+      "critical_information": [
+        "MPPT 2",
+        "650 V DC",
+        "320 V DC"
+      ]
+    },
+    {
+      "id": "T04",
+      "domain": "battery",
+      "originalText": "SOC is 85%. The grid meter reads -2.5 kW; the sign convention is not confirmed.",
+      "spokenText": "state of charge is eighty-five percent. The grid meter reads minus two point five kilowatts; the sign convention is not confirmed.",
+      "firstAudioMs": 9090,
+      "totalMs": 27897,
+      "sampleRate": 24000,
+      "audioDurationMs": 9175,
+      "critical_information": [
+        "SOC",
+        "85%",
+        "-2.5 kW",
+        "not confirmed"
+      ]
+    },
+    {
+      "id": "T05",
+      "domain": "electrical",
+      "originalText": "Alarm 039: insulation fault. Do not restart until a qualified technician clears the fault.",
+      "spokenText": "Alarm zero three nine: insulation fault. Do not restart until a qualified technician clears the fault.",
+      "firstAudioMs": 10533,
+      "totalMs": 23524,
+      "sampleRate": 24000,
+      "audioDurationMs": 7675,
+      "critical_information": [
+        "039",
+        "do not restart"
+      ]
+    },
+    {
+      "id": "T06",
+      "domain": "battery",
+      "originalText": "BESS-07 has 50 kWh of storage and is charging at 5 kW.",
+      "spokenText": "B E S S zero seven has fifty kilowatt-hours of storage and is charging at five kilowatts.",
+      "firstAudioMs": 21165,
+      "totalMs": 21165,
+      "sampleRate": 24000,
+      "audioDurationMs": 6850,
+      "critical_information": [
+        "BESS-07",
+        "50 kWh",
+        "5 kW"
+      ]
+    },
+    {
+      "id": "T07",
+      "domain": "billing",
+      "originalText": "**Invoice:** INR 12,500. Discount: 15%, not 50%.",
+      "spokenText": "Invoice: twelve thousand five hundred rupees. Discount: fifteen percent, not fifty percent.",
+      "firstAudioMs": 12628,
+      "totalMs": 31100,
+      "sampleRate": 24000,
+      "audioDurationMs": 6550,
+      "critical_information": [
+        "12500 INR",
+        "15%",
+        "not 50%"
+      ]
+    },
+    {
+      "id": "T08",
+      "domain": "solar",
+      "originalText": "The 5.2 MWp plant achieved a performance ratio of 0.82.",
+      "spokenText": "The five point two megawatts peak plant achieved a performance ratio of zero point eight two.",
+      "firstAudioMs": 29991,
+      "totalMs": 29992,
+      "sampleRate": 24000,
+      "audioDurationMs": 6400,
+      "critical_information": [
+        "5.2 MWp",
+        "0.82"
+      ]
+    },
+    {
+      "id": "T09",
+      "domain": "service",
+      "originalText": "Inspection for SY-006: 12 January 2027, 09:15 AM IST.",
+      "spokenText": "Inspection for S Y zero zero six: twelfth of January twenty twenty-seven, nine fifteen A M I S T.",
+      "firstAudioMs": 29946,
+      "totalMs": 29946,
+      "sampleRate": 24000,
+      "audioDurationMs": 8250,
+      "critical_information": [
+        "SY-006",
+        "2027-01-12",
+        "09:15 AM IST"
+      ]
+    },
+    {
+      "id": "T10",
+      "domain": "solar",
+      "originalText": "Output decreased by 20%, but the cause is not confirmed.",
+      "spokenText": "Output decreased by twenty percent, but the cause is not confirmed.",
+      "firstAudioMs": 16264,
+      "totalMs": 16264,
+      "sampleRate": 24000,
+      "audioDurationMs": 4625,
+      "critical_information": [
+        "20%",
+        "not confirmed"
+      ]
+    },
+    {
+      "id": "T11",
+      "domain": "general",
+      "originalText": "The train is 20 minutes late. Meet at platform 3, not 13.",
+      "spokenText": "The train is twenty minutes late. Meet at platform three, not thirteen.",
+      "firstAudioMs": 8277,
+      "totalMs": 18624,
+      "sampleRate": 24000,
+      "audioDurationMs": 5175,
+      "critical_information": [
+        "20 minutes",
+        "platform 3",
+        "not 13"
+      ]
+    },
+    {
+      "id": "T12",
+      "domain": "electrical",
+      "originalText": "**Readings**\n- Voltage: 230 V AC\n- Current: 0.5 A\n- Power factor: 0.98",
+      "spokenText": "Readings\nVoltage: two hundred thirty volts A C\nCurrent: zero point five amperes\nPower factor: zero point nine eight",
+      "firstAudioMs": 6366,
+      "totalMs": 54545,
+      "sampleRate": 24000,
+      "audioDurationMs": 10025,
+      "critical_information": [
+        "230 V AC",
+        "0.5 A",
+        "0.98"
+      ]
+    }
+  ]
+}

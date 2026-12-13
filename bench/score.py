@@ -25,6 +25,21 @@ ORDINALS = {
     "11th": "eleventh", "12th": "twelfth", "13th": "thirteenth",
 }
 
+MONTHS = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+]
+
+ORDINAL_WORDS = {
+    1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth",
+    6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth",
+    11: "eleventh", 12: "twelfth", 13: "thirteenth", 14: "fourteenth", 15: "fifteenth",
+    16: "sixteenth", 17: "seventeenth", 18: "eighteenth", 19: "nineteenth", 20: "twentieth",
+    21: "twenty first", 22: "twenty second", 23: "twenty third", 24: "twenty fourth",
+    25: "twenty fifth", 26: "twenty sixth", 27: "twenty seventh", 28: "twenty eighth",
+    29: "twenty ninth", 30: "thirtieth", 31: "thirty first",
+}
+
 
 def _below_thousand(n: int) -> str:
     parts = []
@@ -89,6 +104,23 @@ def normalize_for_wer(text: str) -> str:
 
     s = re.sub(r"\b(pv|bess|sy|inv|sg)[-\s]+(\d+)([a-z]*)\b", _id_repl, s)
     s = re.sub(r"\bsg(\d+)([a-z]+)\b", lambda m: f"s g {digits_to_words(m.group(1))} {' '.join(m.group(2))}", s)
+
+    # ISO dates YYYY-MM-DD -> "<ordinal> of <month> <year>"
+    def _iso_date_repl(m: re.Match) -> str:
+        yy = int(m.group(1))
+        mm = int(m.group(2))
+        dd = int(m.group(3))
+        if not (1 <= mm <= 12 and 1 <= dd <= 31):
+            return m.group(0)
+        day_word = ORDINAL_WORDS.get(dd, int_to_words(dd))
+        month_word = MONTHS[mm - 1]
+        if 2010 <= yy <= 2099:
+            year_word = f"{int_to_words(yy // 100)} {int_to_words(yy % 100)}"
+        else:
+            year_word = int_to_words(yy)
+        return f"{day_word} of {month_word} {year_word}"
+
+    s = re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", _iso_date_repl, s)
 
     # Code context digits preserving leading zeros
     s = re.sub(
@@ -171,8 +203,13 @@ def critical_match(item: str, hypothesis: str) -> bool:
     hyp_c = canonical_critical(hypothesis)
     if item_c in hyp_c:
         return True
-    # Also match via shared spoken-word normalization for spoken baselines
-    return normalize_for_wer(item) in normalize_for_wer(hypothesis)
+    hyp_norm = normalize_for_wer(hypothesis)
+    if normalize_for_wer(item) in hyp_norm:
+        return True
+    stripped = item.strip()
+    if re.fullmatch(r"0\d+", stripped):
+        return digits_to_words(stripped) in hyp_norm
+    return False
 
 
 def percentile(values: list[float], p: float) -> float | None:

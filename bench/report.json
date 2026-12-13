@@ -1,0 +1,47 @@
+{
+  "hardware": {
+    "device": "Win32",
+    "os": "Win32",
+    "browser_runtime": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "cpu_gpu": "cores=12, asr=wasm, tts=wasm",
+    "ram_mb": 16384
+  },
+  "conditions": {
+    "external_network_blocked": false,
+    "uncached_inputs": true,
+    "warmup_runs": 0,
+    "measured_runs": 0,
+    "memory_measurement_method": "performance.memory.usedJSHeapSize delta (estimate)"
+  },
+  "asr": {
+    "baseline_wer_percent": null,
+    "custom_wer_percent": null,
+    "per_accent_wer_percent": {},
+    "technical_accuracy_percent": null,
+    "numeric_id_unit_accuracy_percent": null,
+    "cold_start_ms": null,
+    "median_latency_ms": null,
+    "p95_latency_ms": null,
+    "audio_duration_ms": null,
+    "real_time_factor": null
+  },
+  "tts": {
+    "cold_start_ms": 6,
+    "median_first_audio_ms": 15582.5,
+    "p95_first_audio_ms": 32111.85,
+    "median_total_synthesis_ms": 27556.5,
+    "p95_total_synthesis_ms": 43632.45,
+    "technical_checks_passed": 33,
+    "technical_checks_total": 33
+  },
+  "resources": {
+    "total_model_download_bytes": null,
+    "total_installed_asset_bytes": 55486358,
+    "runtime_dependency_bytes": null,
+    "peak_incremental_memory_mb": 5.73
+  },
+  "notes": [
+    "WER computed with jiwer using one shared normalizer (lowercase, strip punctuation, digits/IDs/units to words) applied identically to reference and hypothesis.",
+    "Unmeasured model download bytes and external fields remain null."
+  ]
+}
